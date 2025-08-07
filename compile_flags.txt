@@ -1,0 +1,2 @@
+-I/usr/local/Cellar/sdl2/2.32.8/include/
+-I=c99
