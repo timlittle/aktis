@@ -75,5 +75,6 @@ src/
 
 - **PNG Loading**: Uses [upng](https://github.com/elanthis/upng/) by Sean Middleditch - A minimal PNG decoder library
 - **Graphics**: SDL2 for cross-platform rendering and input handling
+- **Game Assets**: Wolfenstein 3D textures and sprites © id Software - Used for educational purposes
 
 Built as an educational project to understand classic 3D rendering techniques and game engine architecture.

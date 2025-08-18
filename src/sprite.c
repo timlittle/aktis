@@ -6,71 +6,50 @@
 
 #define WORLD_SPRITES 44
 static sprite_t sprites[WORLD_SPRITES] = {
-  // Entry corridor lighting
-  {.x = 2.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},   // Light at (2,1)
-  {.x = 10.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},  // Light at (10,1)
-  {.x = 17.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},  // Light at (17,1)
-  
-  // Access corridor lighting (removed light at 12,2 - now a wall)
-  {.x = 2.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},   // Light at (2,3)
-  {.x = 10.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},  // Light at (10,3)
-  {.x = 17.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},  // Light at (17,3)
-  
-  // Command area lighting
-  {.x = 2.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},   // Light at (2,6)
-  {.x = 6.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},   // Light at (6,6)
-  {.x = 13.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},  // Light at (13,6)
-  {.x = 17.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},  // Light at (17,6)
-  
-  // Side rooms and corridor lighting
-  {.x = 1.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},  // Light at (1,12)
-  {.x = 4.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},  // Light at (4,12)
-  {.x = 8.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},  // Light at (8,12)
-  {.x = 10.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0}, // Light at (10,12)
-  {.x = 14.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0}, // Light at (14,12)
-  {.x = 18.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0}, // Light at (18,12)
-  
-  // Engineering corridor lighting
-  {.x = 2.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 0},  // Light at (2,15)
-  {.x = 17.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 0}, // Light at (17,15)
-  
-  // Engineering area lighting
-  {.x = 2.5 * TILE_SIZE, .y = 17.5 * TILE_SIZE, .texture = 0},  // Light at (2,17)
-  {.x = 16.5 * TILE_SIZE, .y = 17.5 * TILE_SIZE, .texture = 0}, // Light at (16,17)
-  {.x = 7.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 0},  // Light at (7,18)
-  {.x = 11.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 0}, // Light at (11,18)
+  // Lights
+  {.x = 2.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},
+  {.x = 10.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},
+  {.x = 17.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 0},
+  {.x = 2.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},
+  {.x = 10.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},
+  {.x = 17.5 * TILE_SIZE, .y = 3.5 * TILE_SIZE, .texture = 0},
+  {.x = 2.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},
+  {.x = 6.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},
+  {.x = 13.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},
+  {.x = 17.5 * TILE_SIZE, .y = 6.5 * TILE_SIZE, .texture = 0},
+  {.x = 1.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 4.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 8.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 10.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 14.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 18.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 0},
+  {.x = 2.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 0},
+  {.x = 17.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 0},
+  {.x = 2.5 * TILE_SIZE, .y = 17.5 * TILE_SIZE, .texture = 0},
+  {.x = 16.5 * TILE_SIZE, .y = 17.5 * TILE_SIZE, .texture = 0},
+  {.x = 7.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 0},
+  {.x = 11.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 0},
 
-  // SECURITY CHECKPOINT (Entry Area)
-  {.x = 1.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 8},   // Armor at (1,1)
-  {.x = 9.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 11},  // Weapon rack at (9,1)
-  {.x = 18.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 9},  // Barrel at (18,1)
+  // Table
+  {.x = 18.5 * TILE_SIZE, .y = 1.5 * TILE_SIZE, .texture = 2},
+  {.x = 1.5 * TILE_SIZE, .y = 7.5 * TILE_SIZE, .texture = 2},
+  {.x = 9.5 * TILE_SIZE, .y = 9.5 * TILE_SIZE, .texture = 2},
+  {.x = 9.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 2},
+  {.x = 16.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 2},
 
-  // COMMAND CENTER
-  {.x = 1.5 * TILE_SIZE, .y = 5.5 * TILE_SIZE, .texture = 14},  // Table at (1,5)
-  {.x = 14.5 * TILE_SIZE, .y = 5.5 * TILE_SIZE, .texture = 2},  // Comm equipment at (14,5)
-  {.x = 3.5 * TILE_SIZE, .y = 7.5 * TILE_SIZE, .texture = 2},   // Control console at (3,7)
-  {.x = 17.5 * TILE_SIZE, .y = 7.5 * TILE_SIZE, .texture = 14}, // Table at (17,7)
+  // Bed
+  {.x = 3.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 3},
 
-  // MAIN CORRIDOR
-  {.x = 5.5 * TILE_SIZE, .y = 9.5 * TILE_SIZE, .texture = 9},   // Barrel at (5,9)
-  {.x = 9.5 * TILE_SIZE, .y = 9.5 * TILE_SIZE, .texture = 2},   // Info terminal at (9,9)
-  {.x = 14.5 * TILE_SIZE, .y = 9.5 * TILE_SIZE, .texture = 13}, // Medical at (14,9)
-
-  // SIDE ROOMS - Crew Quarters
-  {.x = 5.5 * TILE_SIZE, .y = 11.5 * TILE_SIZE, .texture = 10}, // Storage at (5,11)
-  {.x = 10.5 * TILE_SIZE, .y = 11.5 * TILE_SIZE, .texture = 9}, // Barrel at (10,11)
-  {.x = 3.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 3},  // Bed at (3,12)
-  {.x = 9.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 14}, // Table at (9,12)
-  {.x = 16.5 * TILE_SIZE, .y = 12.5 * TILE_SIZE, .texture = 14}, // Table at (16,12)
-  {.x = 17.5 * TILE_SIZE, .y = 13.5 * TILE_SIZE, .texture = 10}, // Storage at (17,13)
-
-  // ENGINEERING AREA
-  {.x = 9.5 * TILE_SIZE, .y = 15.5 * TILE_SIZE, .texture = 2},  // Control console at (9,15)
-  {.x = 3.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 10}, // Tools at (3,18)
-  {.x = 8.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 12}, // Equipment at (8,18)
-  {.x = 12.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 9}, // Barrel at (12,18)
-  {.x = 16.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 2}, // Workstation at (16,18)
-  {.x = 18.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 10} // Supplies at (18,18)
+  // Barrel
+  {.x = 18.5 * TILE_SIZE, .y = 2.8 * TILE_SIZE, .texture = 4},
+  {.x = 18.5 * TILE_SIZE, .y = 2.3 * TILE_SIZE, .texture = 4},
+  {.x = 17.5 * TILE_SIZE, .y = 2.5 * TILE_SIZE, .texture = 4},
+  {.x = 10.5 * TILE_SIZE, .y = 2.8 * TILE_SIZE, .texture = 4},
+  {.x = 7.5 * TILE_SIZE, .y = 2.5 * TILE_SIZE, .texture = 4},
+  {.x = 5.5 * TILE_SIZE, .y = 2.5 * TILE_SIZE, .texture = 4},
+  {.x = 5.5 * TILE_SIZE, .y = 9.5 * TILE_SIZE, .texture = 4},
+  {.x = 10.5 * TILE_SIZE, .y = 11.5 * TILE_SIZE, .texture = 4},
+  {.x = 12.5 * TILE_SIZE, .y = 18.5 * TILE_SIZE, .texture = 4},
 };
 
 void loadSpriteTextures() {

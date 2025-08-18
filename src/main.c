@@ -5,6 +5,7 @@
 #include "graphics.h"
 #include "wall.h"
 #include "sprite.h"
+#include "hud.h"
 #include <SDL2/SDL.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -16,6 +17,7 @@ int ticksLastFrame = 0;
 void setup() {
   loadWallsTextures();
   loadSpriteTextures();
+  loadHudAssets();
 }
 
 void processInput() {
@@ -85,8 +87,7 @@ void render() {
   renderMapPlayer();
   renderMapSprites();
  
-  // Render the wall texture in the middle of the screen for testing
-  // renderWalls();
+  renderHud();
 
   renderColorBuffer();
 }
@@ -94,6 +95,7 @@ void render() {
 void releaseResources(void) {
   freeSpriteTextures();
   freeWallTextures();
+  freeWeaponAssets();
   destroyWindow();
 }
 
