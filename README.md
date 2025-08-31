@@ -4,7 +4,7 @@ A 2.5D raycasting game engine built from scratch in C with SDL2, implementing cl
 
 ## Demo
 
-*[GIF demo will be added here]*
+![Aktis Demo](aktis.gif)
 
 ## Features
 
